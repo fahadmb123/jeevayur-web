@@ -1075,3 +1075,54 @@
   border-color: #2E9D77;
   color: #0A140F;
 }
+
+.treatments-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--surface-color, #FFFFFF);
+  border: 1px dashed var(--border-color, #E2E8DE);
+  border-radius: 20px;
+  max-width: 620px;
+  margin: 0 auto;
+  gap: 12px;
+}
+
+.treatments-empty-icon {
+  color: var(--primary-green, #1B6B50);
+  opacity: 0.75;
+}
+
+.treatments-empty-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary, #14241C);
+}
+
+.treatments-empty-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary, #485E53);
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+[data-theme='dark'] .treatments-empty-state,
+.dark .treatments-empty-state {
+  background: #11221B;
+  border-color: #1F3C30;
+}
+
+[data-theme='dark'] .treatments-empty-title,
+.dark .treatments-empty-title {
+  color: #F2F7F4;
+}
+
+[data-theme='dark'] .treatments-empty-desc,
+.dark .treatments-empty-desc {
+  color: #A6C2B4;
+}
