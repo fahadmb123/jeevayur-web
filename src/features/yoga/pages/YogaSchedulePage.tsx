@@ -47,11 +47,9 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
 
   const [activeDay, setActiveDay] = useState<DayOfWeek>('Monday');
   const [activeFormat, setActiveFormat] = useState<YogaFormat | 'all'>('all');
-  const [programs, setPrograms] = useState<YogaProgram[]>(YOGAATHMA_DATA.programs);
+  const [programs, setPrograms] = useState<YogaProgram[]>([]);
   const [activeProgramFilter, setActiveProgramFilter] = useState<string>('all');
-  const [selectedProgramId, setSelectedProgramId] = useState<string>(
-    YOGAATHMA_DATA.programs[0]?.id || ''
-  );
+  const [selectedProgramId, setSelectedProgramId] = useState<string>('');
   const yogaGridRef = useRef<HTMLDivElement>(null);
   const yogaCols = useGridColumns(yogaGridRef, 4);
 
@@ -87,10 +85,8 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
       } catch {
       }
       if (mounted) {
-        setPrograms(YOGAATHMA_DATA.programs);
-        setSelectedProgramId((prev) => {
-          return YOGAATHMA_DATA.programs.some((p) => p.id === prev) ? prev : (YOGAATHMA_DATA.programs[0]?.id || '');
-        });
+        setPrograms([]);
+        setSelectedProgramId('');
       }
     };
 
