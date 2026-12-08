@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Calendar,
   Video,
   MapPin,
   Clock,
@@ -315,27 +314,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                 )}
               </>
             )}
-          </div>
-        </section>
-
-        <section className="yoga-bottom-cta">
-          <div className="yoga-container">
-            <div className="yoga-bottom-cta__inner">
-              <a
-                href={whatsappHeroUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="yoga-hero-btn-primary"
-              >
-                <MessageCircle size={17} />
-                <span>Reserve Session on WhatsApp</span>
-              </a>
-
-              <a href="#yoga-schedule" className="yoga-hero-btn-secondary">
-                <Calendar size={16} />
-                <span>View Weekly Timetable</span>
-              </a>
-            </div>
           </div>
         </section>
 
