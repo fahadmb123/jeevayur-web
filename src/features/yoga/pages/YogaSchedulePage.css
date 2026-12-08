@@ -821,12 +821,16 @@
 }
 
 .yoga-classes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .yoga-timetable-card {
+  flex: 1 1 320px;
+  max-width: 400px;
+  width: 100%;
   background: var(--surface-color, #FFFFFF);
   border: 1px solid var(--border-color, #E2E8DE);
   border-radius: 16px;

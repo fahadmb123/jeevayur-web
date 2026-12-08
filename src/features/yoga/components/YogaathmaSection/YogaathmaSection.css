@@ -741,12 +741,16 @@
 }
 
 .yoga-home-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .yoga-home-card {
+  flex: 1 1 300px;
+  max-width: 380px;
+  width: 100%;
   background: var(--surface-color, #FFFFFF);
   border: 1px solid var(--border-color, #E2E8DE);
   border-radius: 18px;
