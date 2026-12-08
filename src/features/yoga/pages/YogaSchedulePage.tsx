@@ -379,7 +379,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                   onClick={() => setActiveFormat('offline')}
                 >
                   <MapPin size={12} />
-                  <span>In Shala ({formatCounts.offline})</span>
+                  <span>Offline ({formatCounts.offline})</span>
                 </button>
                 <button
                   type="button"
@@ -429,7 +429,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                         </div>
                         <span className={`yoga-format-chip yoga-format-chip--${session.format}`}>
                           {session.format === 'online' ? <Video size={11} /> : <MapPin size={11} />}
-                          <span>{session.format === 'online' ? 'Live Online' : 'In Shala'}</span>
+                          <span>{session.format === 'online' ? 'Live Online' : 'Offline'}</span>
                         </span>
                       </div>
 

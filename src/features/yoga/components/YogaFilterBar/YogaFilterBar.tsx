@@ -48,7 +48,7 @@ export const YogaFilterBar: React.FC<YogaFilterBarProps> = React.memo(({
             aria-label="Filter by format"
           >
             <option value="all">All Formats</option>
-            <option value="offline">In Shala (Offline)</option>
+            <option value="offline">Offline</option>
             <option value="online">Live Stream (Online)</option>
           </select>
 
