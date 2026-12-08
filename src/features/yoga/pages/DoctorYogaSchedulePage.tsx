@@ -63,7 +63,7 @@ export const DoctorYogaSchedulePage: React.FC = React.memo(() => {
       onChange: setSelectedFormat,
       options: [
         { label: 'All Formats', value: 'all' },
-        { label: 'In Shala (Offline)', value: 'offline' },
+        { label: 'Offline', value: 'offline' },
         { label: 'Live Stream (Online)', value: 'online' },
       ],
     },
@@ -126,7 +126,7 @@ export const DoctorYogaSchedulePage: React.FC = React.memo(() => {
             </div>
             <div className="doctor-yoga-kpi__info">
               <span className="doctor-yoga-kpi__value">{inShalaCount}</span>
-              <span className="doctor-yoga-kpi__label">In-Shala Sessions</span>
+              <span className="doctor-yoga-kpi__label">Offline Sessions</span>
             </div>
           </div>
 

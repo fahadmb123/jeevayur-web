@@ -76,7 +76,7 @@ export const YogaathmaSection: React.FC = React.memo(() => {
               className={`yoga-home-format-btn ${selectedFormat === 'offline' ? 'is-active' : ''}`}
               onClick={() => setSelectedFormat('offline')}
             >
-              In-Shala
+              Offline
             </button>
             <button
               type="button"
@@ -113,7 +113,7 @@ export const YogaathmaSection: React.FC = React.memo(() => {
                   <div className="yoga-home-card__top">
                     <span className="yoga-home-card__day">{displayDay}</span>
                     <span className={`yoga-home-card__format yoga-home-card__format--${session.format}`}>
-                      {session.format === 'online' ? 'Online' : 'In-Shala'}
+                      {session.format === 'online' ? 'Online' : 'Offline'}
                     </span>
                   </div>
 

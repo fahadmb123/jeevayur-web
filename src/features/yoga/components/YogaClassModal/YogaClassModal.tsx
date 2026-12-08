@@ -229,7 +229,7 @@ const YogaClassFormContent: React.FC<FormContentProps> = ({
               onClick={() => handleFormatChange('offline')}
             >
               <MapPin size={16} />
-              <span>Offline (In Shala)</span>
+              <span>Offline</span>
             </button>
             <button
               type="button"
