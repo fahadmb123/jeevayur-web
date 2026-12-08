@@ -1,9 +1,8 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Leaf } from 'lucide-react';
+import { Leaf } from 'lucide-react';
 import { Navbar, Footer } from '@/shared/layout';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
-import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { useTreatments } from '../hooks/useTreatments';
 import type { AyurvedaService } from '../types';
 import { TreatmentImageCard } from '../components/TreatmentImageCard';
@@ -208,27 +207,6 @@ export const ServicesPage: React.FC = React.memo(() => {
                 )}
               </>
             )}
-          </div>
-        </section>
-
-        <section className="treatments-bottom-cta">
-          <div className="treatments-container">
-            <div className="treatments-bottom-cta__inner">
-              <BookAppointmentButton
-                label="Book Consultation"
-                size="lg"
-                variant="primary"
-              />
-              <a
-                href={CLINIC_CONTACT.getWhatsappUrl('Hello Dr. Ahalya / Jeevayurniketan, I would like to enquire about Ayurvedic treatments.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="treatments-hero__whatsapp-btn"
-              >
-                <MessageCircle size={17} />
-                <span>Enquire on WhatsApp</span>
-              </a>
-            </div>
           </div>
         </section>
       </main>
