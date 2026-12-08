@@ -697,3 +697,252 @@
   }
 }
 
+
+.yoga-home-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.yoga-home-days,
+.yoga-home-formats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yoga-home-day-btn,
+.yoga-home-format-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #E2E8DE);
+  background: var(--surface-color, #FFFFFF);
+  color: var(--text-secondary, #485E53);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yoga-home-day-btn:hover,
+.yoga-home-format-btn:hover {
+  border-color: var(--primary-green, #1B6B50);
+  color: var(--primary-green, #1B6B50);
+}
+
+.yoga-home-day-btn.is-active,
+.yoga-home-format-btn.is-active {
+  background: var(--primary-green, #1B6B50);
+  border-color: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+}
+
+.yoga-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.yoga-home-card {
+  background: var(--surface-color, #FFFFFF);
+  border: 1px solid var(--border-color, #E2E8DE);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--card-shadow, 0 4px 16px rgba(18, 76, 56, 0.05));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.yoga-home-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-green, #1B6B50);
+}
+
+.yoga-home-card--skeleton {
+  min-height: 180px;
+  background: linear-gradient(90deg, rgba(226, 232, 222, 0.4) 25%, rgba(226, 232, 222, 0.7) 50%, rgba(226, 232, 222, 0.4) 75%);
+  background-size: 200% 100%;
+  animation: yogaHomeShimmer 1.4s infinite;
+}
+
+@keyframes yogaHomeShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.yoga-home-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yoga-home-card__day {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-green, #1B6B50);
+}
+
+.yoga-home-card__format {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.yoga-home-card__format--offline {
+  background: rgba(27, 107, 80, 0.1);
+  color: var(--primary-green, #1B6B50);
+}
+
+.yoga-home-card__format--online {
+  background: rgba(201, 141, 59, 0.14);
+  color: #92400E;
+}
+
+.yoga-home-card__title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary, #14241C);
+  line-height: 1.35;
+}
+
+.yoga-home-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yoga-home-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #485E53);
+}
+
+.yoga-home-card__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color, #E2E8DE);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yoga-home-card__level {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-light, #7E9387);
+}
+
+.yoga-home-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary-green, #1B6B50);
+  text-decoration: none;
+}
+
+.yoga-home-card__link:hover {
+  text-decoration: underline;
+}
+
+.yoga-home-empty {
+  padding: 44px 20px;
+  text-align: center;
+  background: var(--surface-color, #FFFFFF);
+  border: 1px dashed var(--border-color, #E2E8DE);
+  border-radius: 16px;
+  color: var(--text-secondary, #485E53);
+  font-size: 0.94rem;
+}
+
+.yoga-home-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.yoga-home-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.yoga-home-view-all:hover {
+  background: var(--primary-green-dark, #124C38);
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .yoga-home-day-btn,
+[data-theme='dark'] .yoga-home-format-btn,
+[data-theme='dark'] .yoga-home-card,
+[data-theme='dark'] .yoga-home-empty,
+.dark .yoga-home-day-btn,
+.dark .yoga-home-format-btn,
+.dark .yoga-home-card,
+.dark .yoga-home-empty {
+  background: #11221B;
+  border-color: #1F3C30;
+  color: #A6C2B4;
+}
+
+[data-theme='dark'] .yoga-home-day-btn.is-active,
+[data-theme='dark'] .yoga-home-format-btn.is-active,
+.dark .yoga-home-day-btn.is-active,
+.dark .yoga-home-format-btn.is-active {
+  background: #2E9D77;
+  border-color: #2E9D77;
+  color: #0A140F;
+}
+
+[data-theme='dark'] .yoga-home-card__title,
+.dark .yoga-home-card__title {
+  color: #F2F7F4;
+}
+
+[data-theme='dark'] .yoga-home-card__day,
+[data-theme='dark'] .yoga-home-card__link,
+.dark .yoga-home-card__day,
+.dark .yoga-home-card__link {
+  color: #41BA91;
+}
+
+[data-theme='dark'] .yoga-home-card__footer,
+.dark .yoga-home-card__footer {
+  border-top-color: #1F3C30;
+}
+
+@media (max-width: 1024px) {
+  .yoga-home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .yoga-home-grid {
+    grid-template-columns: 1fr;
+  }
+}
