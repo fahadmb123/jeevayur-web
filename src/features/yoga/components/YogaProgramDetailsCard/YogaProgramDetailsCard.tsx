@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import type { YogaProgram } from '../../data/yogaathmaData';
+import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 
 export interface YogaProgramDetailsCardProps {
@@ -25,6 +26,11 @@ export const YogaProgramDetailsCard: React.FC<YogaProgramDetailsCardProps> = Rea
         {hasDescription && <p className="yoga-details-card__desc">{program.description}</p>}
 
         <div className="yoga-details-card__actions">
+          <BookAppointmentButton
+            label="Book Consultation"
+            size="md"
+            variant="primary"
+          />
           <a
             href={whatsappUrl}
             target="_blank"
@@ -32,11 +38,7 @@ export const YogaProgramDetailsCard: React.FC<YogaProgramDetailsCardProps> = Rea
             className="yoga-details-card__whatsapp-btn"
           >
             <MessageCircle size={16} />
-            <span>Reserve on WhatsApp</span>
-          </a>
-
-          <a href="#yoga-schedule" className="yoga-details-card__timetable-btn">
-            <span>View Weekly Timetable</span>
+            <span>Enquire on WhatsApp</span>
           </a>
         </div>
       </div>
