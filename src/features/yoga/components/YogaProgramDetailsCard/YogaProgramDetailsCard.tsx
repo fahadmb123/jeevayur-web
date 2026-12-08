@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, MessageCircle, MapPin, Video, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { Clock, MessageCircle, MapPin, Video, Check } from 'lucide-react';
 import type { YogaProgram } from '../../data/yogaathmaData';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 
@@ -14,10 +14,6 @@ export const YogaProgramDetailsCard: React.FC<YogaProgramDetailsCardProps> = Rea
   programs,
   onSelectProgram,
 }) => {
-  const currentIndex = programs.findIndex((p) => p.id === program.id);
-  const prevProgram = currentIndex > 0 ? programs[currentIndex - 1] : null;
-  const nextProgram = currentIndex >= 0 && currentIndex < programs.length - 1 ? programs[currentIndex + 1] : null;
-
   const whatsappUrl = CLINIC_CONTACT.getWhatsappUrl(
     `Hello Jeevayurniketan | Yogaathma, I would like to book or enquire about the "${program.title}" program.`
   );
@@ -33,8 +29,8 @@ export const YogaProgramDetailsCard: React.FC<YogaProgramDetailsCardProps> = Rea
 
   return (
     <article className="yoga-details-card" id="yoga-program-details">
-      <div className="yoga-details-card__top">
-        {(hasTag || hasFormat || hasDuration) ? (
+      {(hasTag || hasFormat || hasDuration) && (
+        <div className="yoga-details-card__top">
           <div className="yoga-details-card__badges">
             {hasTag && <span className="yoga-details-card__tag">{program.categoryTag}</span>}
             {hasFormat && (
@@ -50,31 +46,8 @@ export const YogaProgramDetailsCard: React.FC<YogaProgramDetailsCardProps> = Rea
               </span>
             )}
           </div>
-        ) : (
-          <div className="yoga-details-card__badges" />
-        )}
-
-        <div className="yoga-details-card__nav-arrows">
-          <button
-            type="button"
-            className="yoga-details-nav-btn"
-            disabled={!prevProgram}
-            onClick={() => prevProgram && onSelectProgram(prevProgram)}
-            aria-label="Previous yoga program"
-          >
-            <ArrowLeft size={16} />
-          </button>
-          <button
-            type="button"
-            className="yoga-details-nav-btn"
-            disabled={!nextProgram}
-            onClick={() => nextProgram && onSelectProgram(nextProgram)}
-            aria-label="Next yoga program"
-          >
-            <ArrowRight size={16} />
-          </button>
         </div>
-      </div>
+      )}
 
       <div className="yoga-details-card__main">
         <h2 className="yoga-details-card__title">{program.title}</h2>
