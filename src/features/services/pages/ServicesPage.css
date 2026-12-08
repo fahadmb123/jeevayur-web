@@ -1029,3 +1029,49 @@
   gap: 16px;
   flex-wrap: wrap;
 }
+
+.treatment-details-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.treatment-details-card__whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: rgba(27, 107, 80, 0.07);
+  border: 1px solid rgba(27, 107, 80, 0.22);
+  color: var(--primary-green, #1B6B50);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.treatment-details-card__whatsapp-btn:hover {
+  background: var(--primary-green, #1B6B50);
+  border-color: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .treatment-details-card__whatsapp-btn,
+.dark .treatment-details-card__whatsapp-btn {
+  background: rgba(46, 157, 119, 0.14);
+  border-color: rgba(46, 157, 119, 0.35);
+  color: #41BA91;
+}
+
+[data-theme='dark'] .treatment-details-card__whatsapp-btn:hover,
+.dark .treatment-details-card__whatsapp-btn:hover {
+  background: #2E9D77;
+  border-color: #2E9D77;
+  color: #0A140F;
+}
