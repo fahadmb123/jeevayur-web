@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Leaf, Search } from 'lucide-react';
+import { MessageCircle, Leaf } from 'lucide-react';
 import { Navbar, Footer } from '@/shared/layout';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
@@ -24,16 +24,6 @@ export const ServicesPage: React.FC = React.memo(() => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const gridRef = useRef<HTMLDivElement>(null);
   const cols = useGridColumns(gridRef, 4);
-
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    services.forEach((s) => {
-      if (s.categoryTag && s.categoryTag.trim()) {
-        set.add(s.categoryTag.trim());
-      }
-    });
-    return Array.from(set);
-  }, [services]);
 
   const filteredServices = useMemo(() => {
     return services.filter((s) => {
@@ -115,59 +105,6 @@ export const ServicesPage: React.FC = React.memo(() => {
             </motion.div>
           </div>
         </header>
-
-        {services.length > 0 && (
-          <div className="treatments-filter-strip">
-            <div className="treatments-container">
-              <div className="treatments-filter-row">
-                <div className="treatments-tabs" role="tablist" aria-label="Treatment categories">
-                  <button
-                    type="button"
-                    className={`treatments-tab-btn ${activeCategory === 'all' ? 'is-active' : ''}`}
-                    onClick={() => setActiveCategory('all')}
-                  >
-                    <span className="treatments-tab-label">All Treatments ({services.length})</span>
-                  </button>
-                  {categories.map((cat) => {
-                    const count = services.filter((s) => s.categoryTag?.toLowerCase() === cat.toLowerCase()).length;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        className={`treatments-tab-btn ${activeCategory.toLowerCase() === cat.toLowerCase() ? 'is-active' : ''}`}
-                        onClick={() => setActiveCategory(cat)}
-                      >
-                        <span className="treatments-tab-label">{cat} ({count})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="treatments-search-box">
-                  <Search size={16} className="treatments-search-icon" />
-                  <input
-                    type="text"
-                    className="treatments-search-input"
-                    placeholder="Search treatments or benefits..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    aria-label="Search treatments"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      className="treatments-search-clear"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                    >
-                      &times;
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         <section className="treatments-catalog-section">
           <div className="treatments-container">
