@@ -46,21 +46,20 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
     return parsePatientCondition(patient?.condition);
   }, [patient?.condition]);
 
-  if (!isOpen) return null;
-
   return (
     <AnimatePresence>
-      <div className="patient-detail-backdrop">
-        <motion.div
-          className="patient-detail-modal"
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={patient ? `Details for ${patient.name}` : 'Patient details'}
-        >
+      {isOpen && (
+        <div className="patient-detail-backdrop">
+          <motion.div
+            className="patient-detail-modal"
+            initial={{ x: '100%', opacity: 0.85 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '100%', opacity: 0.85 }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={patient ? `Details for ${patient.name}` : 'Patient details'}
+          >
           {isLoading ? (
             <div className="patient-modal-skeleton-wrapper" role="status" aria-label="Loading patient details">
               <div className="patient-detail-modal__header">
@@ -329,8 +328,9 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
               </div>
             </>
           ) : null}
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      )}
     </AnimatePresence>
   );
 });

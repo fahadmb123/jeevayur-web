@@ -16,6 +16,7 @@
     opacity: 0.8;
     transform: translateX(100%);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -28,10 +29,10 @@
   border-right: none;
   border-radius: 20px 0 0 20px;
   width: 100%;
-  max-width: 580px;
+  max-width: 760px;
   height: 100vh;
   max-height: 100vh;
-  overflow-y: auto;
+  overflow: hidden;
   box-shadow: -16px 0 48px -12px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
@@ -811,6 +812,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
