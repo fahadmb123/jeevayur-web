@@ -414,7 +414,6 @@ export const AddGalleryModal: React.FC<AddGalleryModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={150}
-                required
               />
             </div>
 

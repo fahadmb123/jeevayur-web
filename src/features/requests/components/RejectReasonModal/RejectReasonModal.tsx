@@ -110,7 +110,6 @@ export const RejectReasonModal: React.FC<RejectReasonModalProps> = React.memo(({
                     <textarea
                       rows={3}
                       placeholder="Enter specific clinical or administrative reason..."
-                      required={isCustom}
                       value={customReason}
                       onChange={(e) => setCustomReason(e.target.value)}
                     />

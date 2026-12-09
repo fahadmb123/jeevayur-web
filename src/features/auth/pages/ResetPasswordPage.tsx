@@ -299,7 +299,6 @@ export const ResetPasswordPage: React.FC = React.memo(() => {
                         value={password}
                         onChange={(event) => setPassword(event.target.value)}
                         placeholder="••••••••"
-                        required
                         autoFocus
                       />
                     </div>
@@ -316,7 +315,6 @@ export const ResetPasswordPage: React.FC = React.memo(() => {
                         value={confirmation}
                         onChange={(event) => setConfirmation(event.target.value)}
                         placeholder="••••••••"
-                        required
                       />
                     </div>
                   </div>
