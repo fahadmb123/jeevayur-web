@@ -128,7 +128,6 @@ export const ForgotPasswordPage: React.FC = React.memo(() => {
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="doctor@jeevayurniketan.com"
                     autoComplete="email"
-                    required
                   />
                 </div>
               </div>

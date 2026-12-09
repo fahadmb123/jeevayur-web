@@ -420,7 +420,6 @@ export const AddPatientModal: React.FC<AddPatientModalProps> = React.memo(({
                     <input
                       id="patientName"
                       type="text"
-                      required
                       placeholder="e.g. Ananya Patel"
                       value={name}
                       onChange={(e) => {
