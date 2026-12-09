@@ -53,7 +53,7 @@ export const AddPatientModal: React.FC<AddPatientModalProps> = React.memo(({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [language, setLanguage] = useState('English');
+  const [language, setLanguage] = useState('Malayalam');
   const [gender, setGender] = useState('Male');
   const [age, setAge] = useState<string>('32');
   const [reason, setReason] = useState('');
@@ -147,7 +147,7 @@ export const AddPatientModal: React.FC<AddPatientModalProps> = React.memo(({
     setName('');
     setEmail('');
     setPhone('');
-    setLanguage('English');
+    setLanguage('Malayalam');
     setGender('Male');
     setAge('32');
     setReason('');
