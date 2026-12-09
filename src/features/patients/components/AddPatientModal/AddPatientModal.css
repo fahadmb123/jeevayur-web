@@ -544,9 +544,17 @@
 
 @media (min-width: 769px) {
   .add-patient-modal__body {
-    overflow-y: hidden;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     padding: 16px 24px;
     gap: 12px;
+  }
+
+  .add-patient-modal__body::-webkit-scrollbar {
+    display: none;
   }
 
   .add-patient-modal__footer {

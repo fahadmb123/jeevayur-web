@@ -428,9 +428,17 @@
 
 @media (min-width: 769px) {
   .yoga-modal__body {
-    overflow-y: hidden;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     padding: 16px 28px;
     gap: 12px;
+  }
+
+  .yoga-modal__body::-webkit-scrollbar {
+    display: none;
   }
 
   .yoga-modal__footer {
