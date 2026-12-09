@@ -5,35 +5,37 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-end;
   z-index: 1100;
-  padding: 20px;
-  overflow-y: auto;
+  padding: 0;
+  overflow: hidden;
 }
 
 .yoga-modal {
   background: var(--surface-color, #FFFFFF);
   border: 1px solid var(--border-color, #E2E8DE);
-  border-radius: 24px;
+  border-right: none;
+  border-radius: 20px 0 0 20px;
   width: 100%;
-  max-width: 680px;
-  max-height: 90vh;
+  max-width: 600px;
+  height: 100vh;
+  max-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--card-shadow-hover);
-  animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: -16px 0 48px -12px rgba(11, 51, 38, 0.25);
+  animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   color: var(--text-primary, #14241C);
 }
 
 @keyframes modalPopIn {
   from {
-    opacity: 0;
-    transform: scale(0.96) translateY(12px);
+    opacity: 0.8;
+    transform: translateX(100%);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateX(0);
   }
 }
 
