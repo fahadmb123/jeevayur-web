@@ -59,10 +59,10 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = React.memo(
         <div className="consult-detail-backdrop">
           <motion.div
             className="consult-detail-modal"
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            initial={{ x: '100%', opacity: 0.85 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '100%', opacity: 0.85 }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="consult-detail-modal__header">
               <div className="consult-detail-modal__title-wrap">
