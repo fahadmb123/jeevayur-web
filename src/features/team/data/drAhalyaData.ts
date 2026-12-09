@@ -70,7 +70,7 @@ export const DR_AHALYA_DATA = {
     },
     {
       degree: 'CSAMT (Course in Smriti Ayurveda Meditation Therapy)',
-      institution: 'Classical Smriti Meditation Center',
+      institution: 'Kottakkal School of Ayurveda',
       badge: 'Mind Therapy',
     },
   ] as TrainingItem[],

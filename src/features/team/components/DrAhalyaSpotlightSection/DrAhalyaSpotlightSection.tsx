@@ -17,7 +17,7 @@ const DEVADARSAN_SPOTLIGHT_DATA = {
   shortIntro:
     'Rooted in traditional Yogic scriptures and therapeutic alignment, structuring mindful movement and breath regulation that complement Ayurvedic constitutional care.',
   aboutBio: [
-    'Devadarsan T.S. is a PhD Scholar in Yoga holding an MSc in Yoga and MA. He brings an authentic, scholarly foundation to classical yoga sadhana, Sukshma Vyayama (joint-freeing subtle movements), and Pranayama breath regulation, bridging traditional Yogic science with constitutional wellness.',
+    'Devadarsan T.S. is a PhD Scholar in Yogic Science from National Sanskrit University, holding an MSc in Yogic Science & Spirituality and an MA in Sanskrit from Central Sanskrit University. He brings an authentic, scholarly foundation to classical yoga sadhana, Sukshma Vyayama (joint-freeing subtle movements), and Pranayama breath regulation, bridging traditional Yogic science with constitutional wellness.',
     'His teaching philosophy emphasizes body awareness, structural spinal integrity, and conscious relaxation. Sessions are systematically tailored to individual needs—helping practitioners release chronic musculoskeletal stiffness, relieve anxiety, and establish a steady, life-affirming daily practice (Dinacharya).',
   ],
   philosophyOfPractice:
@@ -82,18 +82,18 @@ const DEVADARSAN_SPOTLIGHT_DATA = {
   ],
   education: [
     {
-      degree: 'PhD Scholar in Yoga',
-      institution: 'Doctoral Research in Yogic Science',
+      degree: 'PhD Scholar in Yogic Science',
+      institution: 'National Sanskrit University',
       badge: 'Advanced Academic Research',
     },
     {
-      degree: 'MSc Yoga',
-      institution: 'Master of Science in Yoga',
+      degree: 'MSc in Yogic Science & Spirituality',
+      institution: 'Central Sanskrit University',
       badge: 'Postgraduate Yoga Science',
     },
     {
-      degree: 'MA',
-      institution: 'Master of Arts',
+      degree: 'MA Sanskrit',
+      institution: 'Central Sanskrit University',
       badge: 'Postgraduate Degree',
     },
   ],
