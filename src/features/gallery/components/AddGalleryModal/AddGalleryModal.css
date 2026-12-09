@@ -828,3 +828,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (min-width: 769px) {
+  .add-gallery-modal__body {
+    overflow-y: hidden;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  .add-gallery-modal__footer {
+    padding: 14px 24px;
+    flex-shrink: 0;
+  }
+}

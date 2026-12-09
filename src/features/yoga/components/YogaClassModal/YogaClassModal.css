@@ -426,3 +426,16 @@
     padding: 16px 20px;
   }
 }
+
+@media (min-width: 769px) {
+  .yoga-modal__body {
+    overflow-y: hidden;
+    padding: 16px 28px;
+    gap: 12px;
+  }
+
+  .yoga-modal__footer {
+    padding: 14px 28px;
+    flex-shrink: 0;
+  }
+}
