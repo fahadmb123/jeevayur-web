@@ -25,7 +25,6 @@
   box-shadow: -16px 0 48px -12px rgba(11, 51, 38, 0.25);
   color: var(--text-primary, #14241C);
   overflow: hidden;
-  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes drawerSlideIn {
