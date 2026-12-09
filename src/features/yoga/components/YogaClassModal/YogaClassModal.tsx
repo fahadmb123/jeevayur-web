@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Video, MapPin, Sparkles, AlertCircle } from 'lucide-react';
@@ -527,17 +528,33 @@ const YogaClassFormContent: React.FC<FormContentProps> = ({
 
 export const YogaClassModal: React.FC<YogaClassModalProps> = React.memo(
   ({ isOpen, onClose, onSave, initialData }) => {
-    if (!isOpen) return null;
-
     return (
-      <div className="yoga-modal-backdrop">
-        <YogaClassFormContent
-          key={initialData?.id || 'new'}
-          initialData={initialData}
-          onClose={onClose}
-          onSave={onSave}
-        />
-      </div>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="yoga-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              style={{ display: 'flex', height: '100vh', width: '100%', justifyContent: 'flex-end' }}
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <YogaClassFormContent
+                key={initialData?.id || 'new'}
+                initialData={initialData}
+                onClose={onClose}
+                onSave={onSave}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     );
   }
 );
