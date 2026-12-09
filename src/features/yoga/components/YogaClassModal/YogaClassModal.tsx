@@ -444,17 +444,18 @@ const YogaClassFormContent: React.FC<FormContentProps> = ({
                 }`}
             >
               <span className="yoga-modal__unit-prefix">per</span>
-              <input
+              <select
                 id="yoga-price-unit"
-                type="text"
                 className="yoga-modal__unit-field"
-                placeholder="session, class, month"
                 aria-invalid={Boolean(errors.priceUnit)}
                 {...register('priceUnit')}
-                onKeyDown={(e) => {
-                  if (e.key === '-' || e.key === 'Minus') e.preventDefault();
-                }}
-              />
+              >
+                <option value="session">session</option>
+                <option value="class">class</option>
+                <option value="week">week</option>
+                <option value="month">month</option>
+                <option value="course">course</option>
+              </select>
             </div>
             {errors.priceUnit && (
               <span className="yoga-modal__error-hint" role="alert">

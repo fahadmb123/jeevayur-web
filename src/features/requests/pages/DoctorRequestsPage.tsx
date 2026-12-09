@@ -132,7 +132,10 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
 
   const servicesList = ['All', 'Ayurveda Treatment', 'Yoga Class'];
 
-  const filteredRequests = requests;
+  const filteredRequests = useMemo(() => {
+    if (activeFilter === 'All') return requests;
+    return requests.filter((r) => r.status.toLowerCase() === activeFilter.toLowerCase());
+  }, [requests, activeFilter]);
 
   const counts = useMemo(
     () => ({
