@@ -5,24 +5,38 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-end;
   z-index: 1200;
-  padding: 16px;
+  padding: 0;
 }
 
 .add-patient-modal {
   background-color: var(--surface-color, #FFFFFF);
   border: 1px solid var(--border-color, #E2E8DE);
-  border-radius: 20px;
+  border-right: none;
+  border-radius: 20px 0 0 20px;
   width: 100%;
-  max-width: 600px;
-  max-height: 90vh;
+  max-width: 580px;
+  height: 100vh;
+  max-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 48px -12px rgba(11, 51, 38, 0.22);
+  box-shadow: -16px 0 48px -12px rgba(11, 51, 38, 0.25);
   color: var(--text-primary, #14241C);
   overflow: hidden;
+  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 [data-theme='dark'] .add-patient-modal,
