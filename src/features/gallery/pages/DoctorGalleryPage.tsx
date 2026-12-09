@@ -7,7 +7,6 @@ import {
   Trash2,
   Pencil,
   Maximize2,
-  RotateCcw,
   CheckCircle2,
 } from 'lucide-react';
 import { useGallery } from '../hooks/useGallery';
@@ -50,7 +49,6 @@ export const DoctorGalleryPage: React.FC = React.memo(() => {
     openDeleteModal,
     closeDeleteModal,
     confirmDelete,
-    handleResetDefaults,
   } = useGallery();
 
   const filterPills = useMemo<FilterPillConfig[]>(
@@ -84,15 +82,6 @@ export const DoctorGalleryPage: React.FC = React.memo(() => {
     <div className="doctor-page-content doctor-gallery-page">
       <div className="doctor-gallery-header">
         <div className="doctor-gallery-header__actions">
-          <button
-            type="button"
-            className="doctor-gallery-btn-reset"
-            onClick={handleResetDefaults}
-            title="Reset gallery to default clinic imagery"
-          >
-            <RotateCcw size={16} />
-            <span>Reset Defaults</span>
-          </button>
           <button
             type="button"
             className="doctor-gallery-btn-add"

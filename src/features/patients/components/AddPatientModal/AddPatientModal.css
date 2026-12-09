@@ -291,12 +291,6 @@
   gap: 12px;
   margin-top: 8px;
   padding-top: 14px;
-  border-top: 1px solid var(--border-color, #E2E8DE);
-}
-
-[data-theme='dark'] .add-patient-modal__actions,
-.dark .add-patient-modal__actions {
-  border-top-color: var(--border-color, #1D362B);
 }
 
 .add-patient-confirm-view {

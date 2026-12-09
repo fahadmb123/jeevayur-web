@@ -338,7 +338,6 @@
 
 .yoga-modal__footer {
   padding: 18px 32px 24px;
-  border-top: 1px solid var(--border-color, #E2E8DE);
   display: flex;
   align-items: center;
   justify-content: flex-end;

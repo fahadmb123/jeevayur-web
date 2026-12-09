@@ -695,12 +695,6 @@
   justify-content: flex-end;
   gap: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--border-color, #e2e8de);
-}
-
-[data-theme='dark'] .add-gallery-modal__footer,
-.dark .add-gallery-modal__footer {
-  border-top-color: var(--border-color, #1f3c30);
 }
 
 .add-gallery-modal__cancel-btn {
