@@ -12,7 +12,6 @@ import {
   ServicesPage,
   YogaSchedulePage,
   TeamPage,
-  BlogPage,
   ContactPage,
   NotFoundPage,
   ForgotPasswordPage,
@@ -34,7 +33,6 @@ export const AppRoutes: React.FC = React.memo(() => {
         <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
         <Route path={ROUTES.YOGA} element={<YogaSchedulePage />} />
         <Route path={ROUTES.TEAM} element={<TeamPage />} />
-        <Route path={ROUTES.BLOG} element={<BlogPage />} />
         <Route path={ROUTES.CONTACT} element={<ContactPage />} />
         <Route path="/gallery" element={<Navigate to={ROUTES.HOME} replace />} />
 

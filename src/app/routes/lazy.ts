@@ -64,10 +64,6 @@ export const TeamPage = createLazyComponent(() =>
   import('@/features/team/pages/TeamPage').then((m) => ({ default: m.TeamPage }))
 );
 
-export const BlogPage = createLazyComponent(() =>
-  import('@/features/blog/pages/BlogPage').then((m) => ({ default: m.BlogPage }))
-);
-
 export const ContactPage = createLazyComponent(() =>
   import('@/features/contact/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
