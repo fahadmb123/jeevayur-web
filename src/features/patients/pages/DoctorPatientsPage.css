@@ -110,7 +110,14 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  min-width: 820px;
+  table-layout: fixed;
+}
+
+@media (max-width: 768px) {
+  .doctor-patients-table {
+    table-layout: auto;
+    min-width: 760px;
+  }
 }
 
 .doctor-patients-table:has(.doctor-patients-empty) {
@@ -141,38 +148,31 @@
 
 .col-number {
   width: 5%;
-  min-width: 48px;
   text-align: center;
 }
 
 .col-patient {
   width: 20%;
-  min-width: 170px;
 }
 
 .col-contact {
-  width: 21%;
-  min-width: 170px;
+  width: 20%;
 }
 
 .col-service {
-  width: 18%;
-  min-width: 150px;
+  width: 17%;
 }
 
 .col-concern {
   width: 20%;
-  min-width: 160px;
 }
 
 .col-status {
   width: 10%;
-  min-width: 100px;
 }
 
 .col-actions {
   width: 8%;
-  min-width: 80px;
   text-align: right;
 }
 

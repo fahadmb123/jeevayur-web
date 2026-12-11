@@ -4,7 +4,6 @@ export const ROUTES = {
   SERVICES: '/services',
   YOGA: '/yoga',
   TEAM: '/team',
-  BLOG: '/blog',
   CONTACT: '/contact',
   
   // Auth
