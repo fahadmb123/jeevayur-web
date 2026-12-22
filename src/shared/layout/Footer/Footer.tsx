@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 import { ROUTES } from '@/shared/config/routes';
 import { BrandLogo } from '@/shared/ui/BrandLogo';
 import { SocialPlatformIcon } from '@/shared/ui/SocialPlatformIcon';
@@ -85,10 +85,6 @@ export const Footer: React.FC = React.memo(() => {
         <motion.div className="footer-col" variants={fadeUpVariants}>
           <h3>Contact Us</h3>
           <ul className="footer-contact">
-            <li>
-              <span className="contact-icon"><MapPin size={18} /></span>
-              <p>Near Ayurveda College, Kottakkal, Malappuram, Pin: 676501, Kerala</p>
-            </li>
             <li>
               <span className="contact-icon"><Phone size={18} /></span>
               <a href={CLINIC_CONTACT.telUrl}>{CLINIC_CONTACT.phone}</a>

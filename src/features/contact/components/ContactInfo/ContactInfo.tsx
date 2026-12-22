@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { Phone, Mail, Clock } from 'lucide-react';
 import { Card } from '@/shared/ui/card';
 import { contactService } from '../../services/contactService';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
@@ -10,17 +10,9 @@ export const ContactInfo: React.FC = React.memo(() => {
   return (
     <div className="contact-info">
       <h2>Clinic Information</h2>
-      <p>We are conveniently located near the premier Ayurveda learning and healing facilities in Kottakkal.</p>
+      <p>Reach out to our care desk by phone, WhatsApp, or email for consultations and scheduling.</p>
 
       <div className="contact-cards">
-        <Card className="contact-info-card">
-          <div className="contact-info-card__icon"><MapPin size={22} /></div>
-          <div>
-            <h4>Clinic Address</h4>
-            <p>{CLINIC_INFO.address}</p>
-          </div>
-        </Card>
-
         <Card className="contact-info-card">
           <div className="contact-info-card__icon"><Phone size={22} /></div>
           <div>
