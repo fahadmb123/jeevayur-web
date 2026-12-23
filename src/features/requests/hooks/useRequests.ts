@@ -12,10 +12,15 @@ const DEFAULT_COUNTS: RequestCounts = {
 export const useRequests = (query?: RequestFilterQuery) => {
   const queryClient = useQueryClient();
 
-  const { data, isLoading: loading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: ['requests', query || {}],
     queryFn: () => requestService.getRequests(query),
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: 'always',
   });
+
+  const loading = isLoading || isFetching;
 
   const requests = data?.requests ?? [];
   const counts = data?.counts ?? DEFAULT_COUNTS;
@@ -26,13 +31,20 @@ export const useRequests = (query?: RequestFilterQuery) => {
 
   const acceptRequest = useCallback(async (id: string) => {
     const updated = await requestService.acceptRequest(id);
-    await queryClient.invalidateQueries({ queryKey: ['requests'] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['requests'] }),
+      queryClient.invalidateQueries({ queryKey: ['patients'] }),
+      queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] }),
+    ]);
     return updated;
   }, [queryClient]);
 
   const rejectRequest = useCallback(async (id: string, reason?: string) => {
     const updated = await requestService.rejectRequest(id, reason);
-    await queryClient.invalidateQueries({ queryKey: ['requests'] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['requests'] }),
+      queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] }),
+    ]);
     return updated;
   }, [queryClient]);
 

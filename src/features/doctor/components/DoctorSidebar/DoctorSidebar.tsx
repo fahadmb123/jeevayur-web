@@ -11,6 +11,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { ROUTES } from '@/shared/config/routes';
 import { useRequests } from '@/features/requests';
 import type { DoctorNavItem } from '@/features/doctor/types';
@@ -50,6 +51,7 @@ export const useDoctorSidebar = () => {
 export const DoctorSidebar: React.FC<DoctorSidebarProps> = React.memo(({ isOpen, onToggle }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { logout } = useAuth();
   const { pendingCount } = useRequests();
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -121,6 +123,21 @@ export const DoctorSidebar: React.FC<DoctorSidebarProps> = React.memo(({ isOpen,
     []
   );
 
+  const handleNavClick = useCallback(
+    (id: string) => {
+      if (id === 'requests') {
+        queryClient.invalidateQueries({ queryKey: ['requests'] });
+      } else if (id === 'patients') {
+        queryClient.invalidateQueries({ queryKey: ['patients'] });
+      } else if (id === 'dashboard') {
+        queryClient.invalidateQueries({ queryKey: ['patients'] });
+        queryClient.invalidateQueries({ queryKey: ['requests'] });
+        queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] });
+      }
+    },
+    [queryClient]
+  );
+
   const renderNavItem = useCallback(
     (item: DoctorNavItem) => {
       const isActive =
@@ -132,6 +149,7 @@ export const DoctorSidebar: React.FC<DoctorSidebarProps> = React.memo(({ isOpen,
         <Link
           key={item.id}
           to={item.path}
+          onClick={() => handleNavClick(item.id)}
           className={`doctor-sidebar__item ${
             isActive ? 'doctor-sidebar__item--active' : ''
           } ${!isOpen ? 'doctor-sidebar__item--collapsed' : ''}`}
@@ -152,7 +170,7 @@ export const DoctorSidebar: React.FC<DoctorSidebarProps> = React.memo(({ isOpen,
         </Link>
       );
     },
-    [isOpen, location.pathname]
+    [isOpen, location.pathname, handleNavClick]
   );
 
   return (

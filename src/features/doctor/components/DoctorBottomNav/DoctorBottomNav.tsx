@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useCallback } from 'react';
 import { Activity, Inbox, Users, Sparkles, Settings, Image as ImageIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { ROUTES } from '@/shared/config/routes';
 import { useRequests } from '@/features/requests';
 import './DoctorBottomNav.css';
@@ -15,7 +16,23 @@ interface BottomNavItem {
 
 export const DoctorBottomNav: React.FC = React.memo(() => {
   const location = useLocation();
+  const queryClient = useQueryClient();
   const { pendingCount } = useRequests();
+
+  const handleNavClick = useCallback(
+    (id: string) => {
+      if (id === 'requests') {
+        queryClient.invalidateQueries({ queryKey: ['requests'] });
+      } else if (id === 'patients') {
+        queryClient.invalidateQueries({ queryKey: ['patients'] });
+      } else if (id === 'dashboard') {
+        queryClient.invalidateQueries({ queryKey: ['patients'] });
+        queryClient.invalidateQueries({ queryKey: ['requests'] });
+        queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] });
+      }
+    },
+    [queryClient]
+  );
 
   const navItems = useMemo<BottomNavItem[]>(
     () => [
@@ -73,6 +90,7 @@ export const DoctorBottomNav: React.FC = React.memo(() => {
             <Link
               key={item.id}
               to={item.path}
+              onClick={() => handleNavClick(item.id)}
               className={`doctor-bottom-nav__item ${
                 isActive ? 'doctor-bottom-nav__item--active' : ''
               }`}

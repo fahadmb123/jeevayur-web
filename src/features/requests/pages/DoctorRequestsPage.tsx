@@ -142,11 +142,6 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
 
   const servicesList = ['All', 'Ayurveda Treatment', 'Yoga Class'];
 
-  const filteredRequests = useMemo(() => {
-    if (activeFilter === 'All') return requests;
-    return requests.filter((r) => r.status.toLowerCase() === activeFilter.toLowerCase());
-  }, [requests, activeFilter]);
-
   const counts = useMemo(
     () => ({
       All: totalCount,
@@ -246,8 +241,8 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
         <div className="doctor-consult-list">
           {loading ? (
             <RequestCardSkeleton />
-          ) : filteredRequests.length > 0 ? (
-            filteredRequests
+          ) : requests.length > 0 ? (
+            requests
               .slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
               .map((request, index) => (
               <RequestCard
@@ -275,7 +270,7 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
         {!loading && (
           <Pagination
             currentPage={currentPage}
-            totalItems={filteredRequests.length}
+            totalItems={requests.length}
             pageSize={PAGE_SIZE}
             onPageChange={setCurrentPage}
           />

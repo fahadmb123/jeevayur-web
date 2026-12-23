@@ -182,7 +182,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = React.memo(
                 Close
               </Button>
               {request.status === 'pending' && (
-                <div className="consult-detail-modal__footer-actions">
+                <div className="consult-detail-modal__action-group">
                   <Button
                     variant="outline"
                     className="consult-card__btn-reject"

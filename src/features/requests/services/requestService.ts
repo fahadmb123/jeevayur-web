@@ -1,5 +1,4 @@
 import type { PatientRequest, RequestStatus, RequestMode } from '../types';
-import { patientService } from '@/features/patients';
 import { apiClient } from '@/shared/lib/api/apiClient';
 
 interface ApiAppointment {
@@ -175,20 +174,6 @@ export const requestService = {
       cachedRequests[index] = updated;
     } else {
       cachedRequests.unshift(updated);
-    }
-
-    try {
-      await patientService.addPatient({
-        name: updated.patientName,
-        age: updated.age || 30,
-        gender: updated.gender || 'Not specified',
-        phone: updated.phone,
-        email: updated.email,
-        condition: updated.primaryConcern,
-        lastVisit: 'Today (New Request)',
-        status: 'Uncompleted',
-      });
-    } catch {
     }
 
     notify();

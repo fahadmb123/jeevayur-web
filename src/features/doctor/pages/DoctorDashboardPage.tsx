@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   RotateCw,
@@ -36,13 +36,41 @@ type DashboardTabFilter = 'all' | 'uncompleted' | 'completed';
 export const DoctorDashboardPage: React.FC = React.memo(() => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [activeTab, setActiveTab] = useState<DashboardTabFilter>('all');
+  const [selectedStatus, setSelectedStatus] = useState<string>('All');
+  const [selectedSource, setSelectedSource] = useState<string>('All');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 280);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const effectiveStatus = useMemo(() => {
+    if (activeTab === 'uncompleted') return 'Uncompleted';
+    if (activeTab === 'completed') return 'Completed';
+    return selectedStatus;
+  }, [activeTab, selectedStatus]);
+
+  const queryParams = useMemo(() => ({
+    search: debouncedSearch.trim() || undefined,
+    status: effectiveStatus,
+    source: selectedSource,
+    page: 1,
+    limit: 10,
+  }), [debouncedSearch, effectiveStatus, selectedSource]);
+
   const {
     patients,
+    counts,
     loading: patientsLoading,
     fetchPatients,
     addPatient,
     updatePatientStatus,
-  } = usePatients();
+  } = usePatients(queryParams);
   const {
     stats,
     loading: statsLoading,
@@ -61,11 +89,6 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
       .join('')
       .toUpperCase() || 'DR';
   }, [doctorGreetingName]);
-
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<DashboardTabFilter>('all');
-  const [selectedStatus, setSelectedStatus] = useState<string>('All');
-  const [selectedSource, setSelectedSource] = useState<string>('All');
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
   const [isRequestsDrawerOpen, setIsRequestsDrawerOpen] = useState<boolean>(false);
@@ -203,42 +226,15 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
 
   const handleReset = useCallback(() => {
     setSearchQuery('');
+    setDebouncedSearch('');
     setActiveTab('all');
     setSelectedStatus('All');
     setSelectedSource('All');
   }, []);
 
-  const uncompletedCount = useMemo(
-    () => patients.filter((p) => p.status !== 'Completed').length,
-    [patients]
-  );
-
-  const completedCount = useMemo(
-    () => patients.filter((p) => p.status === 'Completed').length,
-    [patients]
-  );
-
-  const filteredPatients = useMemo(() => {
-    return patients.filter((patient) => {
-      if (activeTab === 'uncompleted' && patient.status === 'Completed') return false;
-      if (activeTab === 'completed' && patient.status !== 'Completed') return false;
-
-      if (selectedStatus === 'Uncompleted' && patient.status === 'Completed') return false;
-      if (selectedStatus === 'Completed' && patient.status !== 'Completed') return false;
-
-      if (selectedSource !== 'All' && patient.source !== selectedSource) return false;
-
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matchesName = patient.name.toLowerCase().includes(q);
-        const matchesCondition = patient.condition ? patient.condition.toLowerCase().includes(q) : false;
-        const matchesPhone = patient.phone ? patient.phone.toLowerCase().includes(q) : false;
-        return matchesName || matchesCondition || matchesPhone;
-      }
-
-      return true;
-    });
-  }, [patients, activeTab, selectedStatus, selectedSource, searchQuery]);
+  const uncompletedCount = counts.Uncompleted;
+  const completedCount = counts.Completed;
+  const totalPatientsCount = counts.All;
 
   const interactiveStats = useMemo(() => {
     return stats.map((item) => {
@@ -317,7 +313,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
     {
       id: 'all',
       label: 'All Patients',
-      count: patients.length,
+      count: totalPatientsCount,
       isActive: activeTab === 'all' && selectedStatus === 'All',
       onClick: () => {
         setActiveTab('all');
@@ -344,7 +340,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
         setSelectedStatus('Completed');
       },
     },
-  ], [activeTab, selectedStatus, patients.length, uncompletedCount, completedCount]);
+  ], [activeTab, selectedStatus, totalPatientsCount, uncompletedCount, completedCount]);
 
   return (
     <div className="doctor-dashboard-content">
@@ -436,7 +432,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
         doshaMetrics={doshaMetrics}
         activeCount={uncompletedCount}
         completedCount={completedCount}
-        totalCount={patients.length}
+        totalCount={totalPatientsCount}
         onFilterActive={() => {
           setActiveTab('uncompleted');
           setSelectedStatus('Uncompleted');
@@ -460,7 +456,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
 
       <div className="doctor-dashboard-main">
         <RecentPatientsWidget
-          patients={filteredPatients}
+          patients={patients}
           isLoading={patientsLoading || isSyncing}
           searchFilter={searchQuery}
           onViewAll={() => navigate(ROUTES.DOCTOR_PATIENTS)}

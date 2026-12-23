@@ -29,11 +29,16 @@ function normalizeStatus(status: string): PatientStatus {
 }
 
 function mapApiPatient(p: ApiPatient): Patient {
-  const isWebsite =
-    p.source === 'website' ||
-    Boolean(p.lastVisit && /website|request/i.test(p.lastVisit)) ||
-    Boolean(p.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(p.condition)) ||
-    (String(p.id).length > 10 && !p.lastVisit?.toLowerCase().includes('doctor'));
+  const isDoctorAdded = Boolean(p.lastVisit?.toLowerCase().includes('doctor'));
+  const resolvedSource: 'website' | 'doctor' = isDoctorAdded
+    ? 'doctor'
+    : p.source === 'doctor' || p.source === 'website'
+      ? p.source
+      : Boolean(p.lastVisit && /website|request/i.test(p.lastVisit)) ||
+          Boolean(p.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(p.condition)) ||
+          String(p.id).length > 10
+        ? 'website'
+        : 'doctor';
 
   return {
     id: p.id,
@@ -45,7 +50,7 @@ function mapApiPatient(p: ApiPatient): Patient {
     email: p.email || undefined,
     gender: p.gender || undefined,
     condition: p.condition || undefined,
-    source: isWebsite ? 'website' : 'doctor',
+    source: resolvedSource,
     createdAt: p.createdAt,
   };
 }
@@ -111,35 +116,13 @@ export const patientService = {
         counts,
       };
     } catch {
-      let filtered = [...inMemoryPatients];
-      if (query?.search && query.search.trim()) {
-        const q = query.search.toLowerCase().trim();
-        filtered = filtered.filter(
-          (p) =>
-            p.name.toLowerCase().includes(q) ||
-            (p.condition && p.condition.toLowerCase().includes(q)) ||
-            (p.phone && p.phone.toLowerCase().includes(q)) ||
-            (p.email && p.email.toLowerCase().includes(q))
-        );
-      }
-      if (query?.status && query.status !== 'All') {
-        filtered = filtered.filter((p) => p.status === query.status);
-      }
-      if (query?.gender && query.gender !== 'All') {
-        filtered = filtered.filter((p) => p.gender === query.gender);
-      }
-      if (query?.source && query.source !== 'All') {
-        filtered = filtered.filter((p) => p.source === query.source);
-      }
-
-      const limit = query?.limit || 50;
       return {
-        patients: filtered.slice(0, limit),
-        total: filtered.length,
+        patients: [],
+        total: 0,
         counts: {
-          all: inMemoryPatients.length,
-          completed: inMemoryPatients.filter((p) => p.status === 'Completed').length,
-          uncompleted: inMemoryPatients.filter((p) => p.status === 'Uncompleted').length,
+          all: 0,
+          completed: 0,
+          uncompleted: 0,
         },
       };
     }

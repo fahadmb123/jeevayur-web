@@ -14,6 +14,8 @@ import {
   RotateCcw,
   CheckCircle2,
   Loader2,
+  Calendar,
+  Hash,
 } from 'lucide-react';
 import type { Patient } from '../../types';
 import { parsePatientCondition } from '../../utils/patientCondition.utils';
@@ -46,12 +48,38 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
     return parsePatientCondition(patient?.condition);
   }, [patient?.condition]);
 
+  const genderFromCondition = useMemo(() => {
+    const match = patient?.condition?.match(/\[Gender:\s*([^\]]+)\]/i);
+    return match ? match[1].trim() : undefined;
+  }, [patient?.condition]);
+
+  const displayGender = patient?.gender || genderFromCondition || 'Not specified';
+
+  const cleanReason = useMemo(() => {
+    const raw = parsedCondition.reason || 'General Consultation';
+    return raw.replace(/\[Gender:\s*[^\]]+\]\s*/i, '').trim() || 'General Consultation';
+  }, [parsedCondition.reason]);
+
+  const registeredDate = useMemo(() => {
+    if (!patient?.createdAt) return 'Not available';
+    const d = new Date(patient.createdAt);
+    if (isNaN(d.getTime())) return 'Not available';
+    return d.toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }, [patient?.createdAt]);
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="patient-detail-backdrop">
+        <div className="patient-detail-backdrop" data-lenis-prevent>
           <motion.div
             className="patient-detail-modal"
+            data-lenis-prevent
             initial={{ x: '100%', opacity: 0.85 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.85 }}
@@ -79,7 +107,7 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                 </button>
               </div>
 
-              <div className="patient-detail-modal__body">
+              <div className="patient-detail-modal__body" data-lenis-prevent>
                 <div className="patient-detail-group">
                   <div className="patient-skeleton-box patient-skeleton-group-title" />
                   <div className="patient-detail-table">
@@ -159,7 +187,7 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                 </button>
               </div>
 
-              <div className="patient-detail-modal__body">
+              <div className="patient-detail-modal__body" data-lenis-prevent>
                 <div className="patient-detail-group">
                   <div className="patient-detail-group__header">
                     <User size={15} />
@@ -169,6 +197,18 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                     <div className="patient-detail-row">
                       <div className="patient-detail-label">Full Name</div>
                       <div className="patient-detail-value">{patient.name}</div>
+                    </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">Age</div>
+                      <div className="patient-detail-value">
+                        {patient.age ? `${patient.age} years` : 'Not provided'}
+                      </div>
+                    </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">Gender</div>
+                      <div className="patient-detail-value">{displayGender}</div>
                     </div>
 
                     {patient.phone ? (
@@ -253,6 +293,32 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                         {parsedCondition.formatDetail || parsedCondition.format || 'Offline (In-Clinic Consultation)'}
                       </div>
                     </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">Status</div>
+                      <div className="patient-detail-value">{patient.status}</div>
+                    </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">
+                        <Calendar size={13} />
+                        <span>Registered Date</span>
+                      </div>
+                      <div className="patient-detail-value">{registeredDate}</div>
+                    </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">Last Visit</div>
+                      <div className="patient-detail-value">{patient.lastVisit || '—'}</div>
+                    </div>
+
+                    <div className="patient-detail-row">
+                      <div className="patient-detail-label">
+                        <Hash size={13} />
+                        <span>Patient ID</span>
+                      </div>
+                      <div className="patient-detail-value">{String(patient.id)}</div>
+                    </div>
                   </div>
                 </div>
 
@@ -268,7 +334,7 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                     </div>
                     <div className="patient-detail-reason-content">
                       <p className="patient-detail-reason-text">
-                        {parsedCondition.reason || 'General Consultation'}
+                        {cleanReason}
                       </p>
                     </div>
                   </div>

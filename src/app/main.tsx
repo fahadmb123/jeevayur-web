@@ -8,10 +8,10 @@ import './styles/index.css'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000, // 5 minutes: serve cached data without refetching
-      gcTime: 30 * 60 * 1000, // 30 minutes: keep unused cache in memory
+      staleTime: 0, // Always fetch fresh data from the backend
+      gcTime: 30 * 60 * 1000,
       refetchOnWindowFocus: false,
-      refetchOnMount: false,
+      refetchOnMount: true,
       retry: 1,
     },
   },

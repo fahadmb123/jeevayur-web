@@ -43,11 +43,20 @@ const DAYS_OF_WEEK: { key: DayOfWeek; label: string }[] = [
 export const YogaSchedulePage: React.FC = React.memo(() => {
   const {
     sessions,
+    filteredSessions,
     isLoading,
+    selectedDay,
+    setSelectedDay,
+    selectedFormat,
+    setSelectedFormat,
   } = useYogaSchedule();
 
-  const [activeDay, setActiveDay] = useState<DayOfWeek>('Monday');
-  const [activeFormat, setActiveFormat] = useState<YogaFormat | 'all'>('all');
+  useEffect(() => {
+    setSelectedDay('Monday');
+  }, [setSelectedDay]);
+
+  const activeDay = (selectedDay === 'All' ? 'Monday' : selectedDay) as DayOfWeek;
+  const activeFormat = (selectedFormat || 'all') as YogaFormat | 'all';
   const [activeProgramFilter, setActiveProgramFilter] = useState<string>('all');
   const [selectedProgramId, setSelectedProgramId] = useState<string>('');
   const yogaGridRef = useRef<HTMLDivElement>(null);
@@ -135,14 +144,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
       online: onDay.filter((s) => s.format === 'online').length,
     };
   }, [sessions, activeDay]);
-
-  const filteredSessions = useMemo(() => {
-    return sessions.filter((session) => {
-      const matchesDay = session.days.includes(activeDay);
-      const matchesFormat = activeFormat === 'all' || session.format === activeFormat;
-      return matchesDay && matchesFormat;
-    });
-  }, [sessions, activeDay, activeFormat]);
 
   return (
     <div className="yoga-page-shell">
@@ -287,7 +288,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                     role="tab"
                     aria-selected={activeDay === key}
                     className={`yoga-day-tab ${activeDay === key ? 'is-active' : ''}`}
-                    onClick={() => setActiveDay(key)}
+                    onClick={() => setSelectedDay(key)}
                   >
                     <span className="yoga-day-short">{label}</span>
                     <span className="yoga-day-count">{dayCounts[key] || 0}</span>
@@ -299,14 +300,14 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                 <button
                   type="button"
                   className={`yoga-format-btn ${activeFormat === 'all' ? 'is-active' : ''}`}
-                  onClick={() => setActiveFormat('all')}
+                  onClick={() => setSelectedFormat('all')}
                 >
                   All Formats ({formatCounts.all})
                 </button>
                 <button
                   type="button"
                   className={`yoga-format-btn ${activeFormat === 'offline' ? 'is-active' : ''}`}
-                  onClick={() => setActiveFormat('offline')}
+                  onClick={() => setSelectedFormat('offline')}
                 >
                   <MapPin size={12} />
                   <span>Offline ({formatCounts.offline})</span>
@@ -314,7 +315,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                 <button
                   type="button"
                   className={`yoga-format-btn ${activeFormat === 'online' ? 'is-active' : ''}`}
-                  onClick={() => setActiveFormat('online')}
+                  onClick={() => setSelectedFormat('online')}
                 >
                   <Video size={12} />
                   <span>Live Online ({formatCounts.online})</span>
