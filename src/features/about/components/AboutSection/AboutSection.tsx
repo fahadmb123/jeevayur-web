@@ -14,22 +14,22 @@ interface AboutPillar {
 
 const ABOUT_PILLARS: AboutPillar[] = [
   {
-    id: 'heritage',
-    title: 'Kottakkal Heritage & Classical Lineage',
+    id: 'philosophy-samhita',
+    title: 'Our Ayurvedic Philosophy',
     description:
-      'Deeply rooted in the revered Ayurvedic heartland of Kottakkal, Kerala, our practice adheres faithfully to original Caraka and Ashtanga Hridaya texts. Every diagnostic evaluation and therapeutic protocol is uniquely customized to an individual’s constitutional Prakriti and current imbalances.',
+      "We follow the timeless wisdom of classical Ayurveda, drawing inspiration from traditional Ayurvedic Samhitas. Every individual's Prakriti (body constitution), lifestyle, and health concerns are considered when developing personalised healthcare approaches.",
   },
   {
     id: 'mission',
     title: 'Our Healing Mission',
     description:
-      'To provide genuine, root-cause resolution free from synthetic dependency. Through physician-supervised Panchakarma detoxification, ethically harvested medicinal botanicals, and personalized dietetics (Pathya), we guide each seeker toward lasting physical and metabolic balance.',
+      'Our mission is to promote holistic well-being through personalised Ayurvedic treatments, physician-supervised Panchakarma, medicinal botanicals, and appropriate dietary and lifestyle guidance (Pathya).',
   },
   {
     id: 'philosophy',
-    title: 'Clinical Philosophy & Mind-Body Synergy',
+    title: 'Clinical Philosophy & Mind-Body Harmony',
     description:
-      'Under the clinical guidance of Dr. Ahalya T.S., we pioneer the synergy of internal Ayurvedic medicine with Satvavajaya Chikitsa (Ayurvedic psychotherapy) and guided Smriti Meditation — resolving the deep subconscious emotional stress and trauma roots of chronic illness.',
+      'Under the clinical guidance of Dr. Ahalya T.S., Jeevayurniketan integrates classical Ayurvedic medicine with Satvavajaya Chikitsa (Ayurvedic psychotherapy) and guided Smriti Meditation, recognising the importance of mental and emotional well-being in holistic healthcare.',
   },
 ];
 
@@ -181,10 +181,10 @@ export const AboutSection: React.FC = React.memo(() => {
                 <span>ABOUT JEEVAYURNIKETAN</span>
               </span>
               <h2 className="pure-banner-about-title">
-                Rooted in Kottakkal, Dedicated to Constitutional Healing
+                Dedicated to Authentic Ayurveda &amp; Holistic Healing
               </h2>
               <p className="pure-banner-about-lead">
-                An authentic Ayurvedic healing sanctuary in Kerala combining classical Samhita medicine, Ayurvedic psychotherapy, and physician-guided holistic restoration.
+                Jeevayurniketan is dedicated to providing authentic Ayurvedic healthcare through classical Ayurvedic principles, personalised treatment approaches, Ayurvedic psychotherapy, and physician-guided holistic care.
               </p>
             </m.div>
 

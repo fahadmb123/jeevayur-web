@@ -36,7 +36,7 @@ export const AboutPage: React.FC = React.memo(() => {
             transition={{ delay: 0.2 }}
             className="page-hero__desc"
           >
-            Specialized center for Ayurvedic Psychotherapy, Smriti Meditation, and psychosomatic healthcare in Kottakkal, Kerala.
+            Specialized center for Ayurvedic Psychotherapy, Smriti Meditation, and psychosomatic healthcare.
           </motion.p>
         </div>
       </header>

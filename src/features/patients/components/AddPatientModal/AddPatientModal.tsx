@@ -269,7 +269,7 @@ export const AddPatientModal: React.FC<AddPatientModalProps> = React.memo(({
                     </div>
                     <div className="add-patient-format-pill">
                       {isOnline ? <Video size={14} /> : <MapPin size={14} />}
-                      <span>{isOnline ? 'Online (Virtual Consultation)' : 'Offline (In-Clinic in Kottakkal)'}</span>
+                      <span>{isOnline ? 'Online (Virtual Consultation)' : 'Offline (In-Clinic Consultation)'}</span>
                     </div>
                   </div>
 
@@ -399,7 +399,7 @@ export const AddPatientModal: React.FC<AddPatientModalProps> = React.memo(({
                         onClick={() => setFormat('offline')}
                       >
                         <MapPin size={16} />
-                        <span>Offline (In-Clinic in Kottakkal)</span>
+                        <span>Offline (In-Clinic Consultation)</span>
                       </button>
                       <button
                         type="button"

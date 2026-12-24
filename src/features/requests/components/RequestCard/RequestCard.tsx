@@ -107,7 +107,7 @@ export const RequestCard: React.FC<RequestCardProps> = React.memo(({
 
         <div className="consult-card__spec-pill consult-card__spec-pill--mode">
           {isOnline ? <Video size={13} /> : <MapPin size={13} />}
-          <span>{isOnline ? 'Online Virtual Consultation' : 'In-Clinic (Kottakkal)'}</span>
+          <span>{isOnline ? 'Online Virtual Consultation' : 'In-Clinic Consultation'}</span>
         </div>
 
         {request.preferredDate && (

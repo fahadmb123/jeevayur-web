@@ -32,7 +32,7 @@ export const ContactPage: React.FC = React.memo(() => {
             transition={{ delay: 0.2 }}
             className="page-hero__desc"
           >
-            Schedule your consultation with our classical Ayurveda physicians or connect directly with our patient care team in Kottakkal.
+            Schedule your consultation with our classical Ayurveda physicians or connect directly with our patient care team.
           </motion.p>
         </div>
       </header>

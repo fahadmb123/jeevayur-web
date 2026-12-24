@@ -250,7 +250,7 @@ export const ContactForm: React.FC = React.memo(() => {
                     <MapPin size={17} className="format-icon" />
                     <div className="format-info">
                       <span className="format-title">Offline (In-Person)</span>
-                      <span className="format-subtitle">Sanctuary Clinic in Kottakkal</span>
+                      <span className="format-subtitle">In-Clinic Consultation</span>
                     </div>
                   </button>
 

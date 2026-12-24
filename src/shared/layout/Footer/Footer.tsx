@@ -48,7 +48,7 @@ export const Footer: React.FC = React.memo(() => {
             Providing authentic Ayurvedic healthcare, personalized consultations with Dr. Ahalya T.S., individualized dietary and lifestyle guidance, and classical healing protocols.
           </p>
           <div className="footer-sanctuary-badge">
-            <span>Kottakkal, Kerala • Classical Ayurveda &amp; Psychotherapy</span>
+            <span>Classical Ayurveda • Psychotherapy • Holistic Healthcare</span>
           </div>
 
           {/* Dynamic Social Links from Sanctuary Database */}

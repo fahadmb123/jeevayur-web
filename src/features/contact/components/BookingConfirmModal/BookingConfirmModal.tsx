@@ -88,7 +88,7 @@ export const BookingConfirmModal: React.FC<BookingConfirmModalProps> = React.mem
                 </div>
                 <div className="booking-confirm-format-pill">
                   {isOnline ? <Video size={14} /> : <MapPin size={14} />}
-                  <span>{isOnline ? 'Online (Virtual Consultation)' : 'Offline (In-Clinic in Kottakkal)'}</span>
+                  <span>{isOnline ? 'Online (Virtual Consultation)' : 'Offline (In-Clinic Consultation)'}</span>
                 </div>
               </div>
 
